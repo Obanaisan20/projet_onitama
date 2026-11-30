@@ -1,0 +1,11 @@
+# NetBeans (projet Ant)
+/build/
+/dist/
+/nbproject/private/
+
+# Java
+*.class
+
+# Fichiers système
+Thumbs.db
+.DS_Store
