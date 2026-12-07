@@ -60,3 +60,12 @@ En ligne de commande (avec Ant installé) :
 cd projet_onitama
 ant run
 ```
+
+
+
+Écrire ça dans MainConsole:
+
+public static void main(String[] args) {
+javax.swing.SwingUtilities.invokeLater(
+() -> new FenetreJeu().setVisible(true));
+}
