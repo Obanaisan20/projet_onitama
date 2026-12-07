@@ -29,6 +29,6 @@ public class Carte {
     }
     
     public boolean autorise(String couleur,int dl,int dc)
-        {return true;}//pas encore finis
+        {return true;}// à finir
     
 }
