@@ -12,5 +12,7 @@ public class MainGraphique {
    public static void main(String[] args) {
        javax.swing.SwingUtilities.invokeLater(
                () -> new FenetreJeu().setVisible(true));
-   } 
+    
+   CelluleGraphique.class.getResource("/images/rouge_maitre.png");
+}
 }

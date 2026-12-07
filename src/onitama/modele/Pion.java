@@ -23,7 +23,7 @@ public class Pion {
         return couleur;
     }
     
-    public boolean estMaitre(String role)
+    public boolean estMaitre()
         {return this.role=="maitre";}
     
     
