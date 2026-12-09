@@ -4,6 +4,8 @@
  */
 package ihm;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author maironeangelina
@@ -13,6 +15,8 @@ public class MainGraphique {
        javax.swing.SwingUtilities.invokeLater(
                () -> new FenetreJeu().setVisible(true));
     
-   CelluleGraphique.class.getResource("/images/rouge_maitre.png");
+   CarteGraphique C1 = new CarteGraphique();
+   C1.afficher(null, "Rouge ", true, true);
+ 
 }
 }

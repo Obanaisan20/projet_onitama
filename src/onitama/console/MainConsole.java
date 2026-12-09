@@ -1,9 +1,15 @@
 package onitama.console;
 
+import ihm.FenetreJeu;
 import onitama.modele.Pion;
 import onitama.modele.Plateau;
 
 public class MainConsole {
+
+    public static void main(String[] args) {
+        javax.swing.SwingUtilities.invokeLater(
+                () -> new FenetreJeu().setVisible(true));
+    }
 
     public static void afficherPlateau(Plateau p) {
 
