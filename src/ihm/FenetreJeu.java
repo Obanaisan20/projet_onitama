@@ -59,11 +59,12 @@ public class FenetreJeu extends javax.swing.JFrame {
             .addGap(0, 432, Short.MAX_VALUE)
         );
 
+        zoneBleu.setBackground(new java.awt.Color(0, 102, 255));
         zoneBleu.setPreferredSize(new java.awt.Dimension(432, 150));
 
         jLabel2.setText("Bleu");
 
-        nomBleu.setText("textField1");
+        nomBleu.setText("prénom2");
         nomBleu.addActionListener(this::nomBleuActionPerformed);
 
         javax.swing.GroupLayout zoneBleuLayout = new javax.swing.GroupLayout(zoneBleu);
@@ -71,7 +72,7 @@ public class FenetreJeu extends javax.swing.JFrame {
         zoneBleuLayout.setHorizontalGroup(
             zoneBleuLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, zoneBleuLayout.createSequentialGroup()
-                .addContainerGap(319, Short.MAX_VALUE)
+                .addContainerGap(326, Short.MAX_VALUE)
                 .addComponent(nomBleu, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel2)
@@ -86,33 +87,16 @@ public class FenetreJeu extends javax.swing.JFrame {
                 .addGap(0, 130, Short.MAX_VALUE))
         );
 
+        zoneRouge.setBackground(new java.awt.Color(255, 102, 102));
         zoneRouge.setPreferredSize(new java.awt.Dimension(432, 150));
+        zoneRouge.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        nomRouge.setText("textField1");
+        nomRouge.setText("Prenom");
         nomRouge.addActionListener(this::nomRougeActionPerformed);
+        zoneRouge.add(nomRouge, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 100, -1, 30));
 
         jLabel1.setText("Rouge");
-
-        javax.swing.GroupLayout zoneRougeLayout = new javax.swing.GroupLayout(zoneRouge);
-        zoneRouge.setLayout(zoneRougeLayout);
-        zoneRougeLayout.setHorizontalGroup(
-            zoneRougeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, zoneRougeLayout.createSequentialGroup()
-                .addContainerGap(308, Short.MAX_VALUE)
-                .addComponent(nomRouge, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel1)
-                .addContainerGap())
-        );
-        zoneRougeLayout.setVerticalGroup(
-            zoneRougeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, zoneRougeLayout.createSequentialGroup()
-                .addContainerGap(104, Short.MAX_VALUE)
-                .addGroup(zoneRougeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel1)
-                    .addComponent(nomRouge, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(26, 26, 26))
-        );
+        zoneRouge.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(389, 104, -1, -1));
 
         zoneAttente.setSize(new java.awt.Dimension(210, 150));
 
