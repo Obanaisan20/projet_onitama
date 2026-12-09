@@ -9,5 +9,39 @@ package onitama.modele;
  * @author adrie
  */
 public class Joueur {
-    
+
+    private String nom;
+    private String couleur;
+    private Carte[] main;
+
+    public Joueur(String nom, String couleur, Carte a, Carte b) {
+        this.nom = nom;
+        this.couleur = couleur;
+        this.main = new Carte[]{a, b};
+    }
+
+    public String getNom() {
+        return nom;
+    }
+
+    public String getCouleur() {
+        return couleur;
+    }
+
+    public Carte getCarte(int index) {
+        if (index == 0 || index == 1) {
+            return this.main[index];
+        }
+        System.out.println("error index");
+        return null;
+
+    }
+
+    public Carte remplacerCarte(int index, Carte nouvelle) {
+        if (index == 0 || index == 1)
+            {this.main[index]= nouvelle;
+            return nouvelle;}
+        return null;
+    }
+
 }
