@@ -9,7 +9,7 @@ package onitama.modele;
  * @author adrie
  */
 public class Carte {
-    
+
     private String nom;
     private String sceau;
     private int[][] motifs;
@@ -27,8 +27,21 @@ public class Carte {
     public String getSceau() {
         return sceau;
     }
-    
-    public boolean autorise(String couleur,int dl,int dc)
-        {return true;}// à finir
-    
+
+    public boolean autorise(String couleur, int dl, int dc) {
+
+        if (couleur == "bleu") {
+            dl = (-1) * dl;
+            dc = (-1) * dc;
+        }
+
+        for (int i = 0; i < 5; i++) {
+            if(dl==this.motifs[0][i] && dc==this.motifs[1][i])
+            {return true;}
+
+        }
+        return false;
+
+    }
+
 }
