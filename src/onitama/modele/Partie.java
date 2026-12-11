@@ -12,23 +12,22 @@ public class Partie {
     private String motifVictoire;
 
     public Partie(String nomR, String nomB, Carte[] tirage) {
+        this.rouge = new Joueur(nomR, "rouge", tirage[0], tirage[1]);
+        this.bleu = new Joueur(nomB, "bleu", tirage[2], tirage[3]);
+        this.attente = tirage[4];
 
-        rouge = new Joueur(nomR, "rouge", tirage[0], tirage[1]);
-        bleu = new Joueur(nomB, "bleu", tirage[2], tirage[3]);
+        this.plateau = new Plateau();
+        this.plateau.initialiser();
 
-        attente = tirage[4];
-
-        plateau = new Plateau();
-        plateau.initialiser();
-
-        if (attente.getSceau().equals("rouge")) {
-            courant = rouge;
+        // Le sceau de la carte d'attente désigne le premier joueur
+        if ("rouge".equals(this.attente.getSceau())) {
+            this.courant = this.rouge;
         } else {
-            courant = bleu;
+            this.courant = this.bleu;
         }
 
-        gagnant = null;
-        motifVictoire = "";
+        this.gagnant = null;
+        this.motifVictoire = "";
     }
 
     public Plateau getPlateau() {
@@ -36,10 +35,13 @@ public class Partie {
     }
 
     public Joueur getJoueur(String couleur) {
-        if (couleur.equals("rouge")) {
+        if ("rouge".equals(couleur)) {
             return rouge;
         }
-        return bleu;
+        if ("bleu".equals(couleur)) {
+            return bleu;
+        }
+        return null;
     }
 
     public Joueur getCourant() {
@@ -61,49 +63,116 @@ public class Partie {
     public boolean estTerminee() {
         return gagnant != null;
     }
+
     public boolean[][] destinations(int i, int l, int c) {
+        boolean[][] masque = new boolean[plateau.TAILLE][plateau.TAILLE];
 
-    boolean[][] masque = new boolean[5][5];
+        
+        if (estTerminee() || (i != 0 && i != 1) || !plateau.estDansPlateau(l, c)) {
+            return masque;
+        }
 
-    if (estTerminee() || i < 0 || i > 1) {
-        return masque;
-    }
+        // 2. Vérifier qu'il y a un pion à l'origine et qu'il appartient au joueur courant
+        Pion depart = plateau.getPion(l, c);
+        if (depart == null || !courant.getCouleur().equals(depart.getCouleur())) {
+            return masque;
+        }
 
-    if (!plateau.estDansPlateau(l, c)) {
-        return masque;
-    }
+        Carte carte = courant.getCarte(i);
+        String couleurCourante = courant.getCouleur();
 
-    Pion pion = plateau.getPion(l, c);
+        // 3. Parcourir toutes les cases d'arrivée possibles du plateau
+        for (int ld = 0; ld < plateau.TAILLE; ld++) {
+            for (int cd = 0; cd < plateau.TAILLE; cd++) {
+                int dl = ld - l;
+                int dc = cd - c;
 
-    if (pion == null) {
-        return masque;
-    }
-
-    if (!pion.getCouleur().equals(courant.getCouleur())) {
-        return masque;
-    }
-
-    Carte carte = courant.getCarte(i);
-
-    for (int ld = 0; ld < 5; ld++) {
-        for (int cd = 0; cd < 5; cd++) {
-
-            int dl = ld - l;
-            int dc = cd - c;
-
-            Pion arrivee = plateau.getPion(ld, cd);
-
-            if (carte.autorise(courant.getCouleur(), dl, dc)) {
-
-                if (arrivee == null ||
-                    !arrivee.getCouleur().equals(courant.getCouleur())) {
-
-                    masque[ld][cd] = true;
+                if (carte.autorise(couleurCourante, dl, dc)) {
+                    Pion arrivee = plateau.getPion(ld, cd);
+                    // Légal si la case d'arrivée est vide ou occupée par un pion adverse
+                    if (arrivee == null || !couleurCourante.equals(arrivee.getCouleur())) {
+                        masque[ld][cd] = true;
+                    }
                 }
             }
         }
+
+        return masque;
     }
 
-    return masque;
+    public boolean aUnCoup() {
+        if (estTerminee()) {
+            return false;
+        }
+
+        // Parcourir les 2 cartes du joueur courant et toutes les cases du plateau
+        for (int i = 0; i < 2; i++) {
+            for (int l = 0; l < plateau.TAILLE; l++) {
+                for (int c = 0; c < plateau.TAILLE; c++) {
+                    boolean[][] masque = destinations(i, l, c);
+                    for (int ld = 0; ld < plateau.TAILLE; ld++) {
+                        for (int cd = 0; cd < plateau.TAILLE; cd++) {
+                            if (masque[ld][cd]) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        return false;
+    }
+        public boolean jouer(int i, int l, int c, int ld, int cd) {
+       
+        if (!plateau.estDansPlateau(ld, cd)) {
+            return false;
+        }
+
+        
+        boolean[][] masque = destinations(i, l, c);
+        if (!masque[ld][cd]) {
+            return false;
+        }
+
+        Pion pionDeplace = plateau.getPion(l, c);
+        Pion pionCapture = plateau.deplacer(l, c, ld, cd);
+
+        if (pionCapture != null && pionCapture.estMaitre()) {
+            this.gagnant = this.courant;
+            this.motifVictoire = "capture";
+        } else if (pionDeplace.estMaitre() && plateau.estTempleAdverse(courant.getCouleur(), ld, cd)) {
+            this.gagnant = this.courant;
+            this.motifVictoire = "temple";
+        } else {
+            
+            finirTour(i);
+        }
+
+        return true;
+    }
+
+    public boolean passer(int i) {
+        
+        if (estTerminee() || (i != 0 && i != 1) || aUnCoup()) {
+            return false;
+        }
+
+        finirTour(i);
+        return true;
+    }
+
+    private void finirTour(int i) {
+        // Échanger la carte i du joueur courant avec la carte d'attente
+        this.attente = this.courant.remplacerCarte(i, this.attente);
+
+        // Changer de joueur courant
+        if (this.courant == this.rouge) {
+            this.courant = this.bleu;
+        } else {
+            this.courant = this.rouge;
+        }
+    }
+
 }
-}
+
