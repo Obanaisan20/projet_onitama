@@ -37,11 +37,13 @@ public class Joueur {
 
     }
 
-    public Carte remplacerCarte(int index, Carte nouvelle) {
-        if (index == 0 || index == 1)
-            {this.main[index]= nouvelle;
-            return nouvelle;}
-        return null;
+    Carte remplacerCarte(int index, Carte nouvelle) {
+    if (index == 0 || index == 1) {
+        Carte ancienne = this.main[index];
+        this.main[index] = nouvelle;
+        return ancienne;
     }
+    return null;
+}
 
 }

@@ -1,13 +1,6 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package onitama.modele;
 
-/**
- *
- * @author adrie
- */
 public class Carte {
 
     private String nom;
@@ -30,18 +23,17 @@ public class Carte {
 
     public boolean autorise(String couleur, int dl, int dc) {
 
-        if (couleur == "bleu") {
+        if (couleur.equals("bleu")) {
             dl = (-1) * dl;
             dc = (-1) * dc;
         }
 
-        for (int i = 0; i < 5; i++) {
-            if(dl==this.motifs[0][i] && dc==this.motifs[1][i])
-            {return true;}
-
+        for (int i = 0; i < motifs.length; i++) {
+            if (dl == motifs[i][0] && dc == motifs[i][1]) {
+                return true;
+            }
         }
+
         return false;
-
     }
-
 }

@@ -1,25 +1,36 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package onitama.modele;
 
-/**
- *
- * @author adrie
- */
 public class test_class {
 
     public static void main(String[] args) {
 
-        int[][] tableau = {
-            {1, 2, 3, 4, 5},
-            {6, 7, 8, 9, 10}
-        };
+        // Test de la carte Grenouille
 
-        Carte carte1 = new Carte("tigre", "sceau", tableau);
+        Carte grenouille = new Carte(
+            "Grenouille", "rouge",
+            new int[][] {{0,-2}, {1,-1}, {-1,1}}
+        );
 
-        System.out.println(carte1.autorise("bleu", -1, -6));
+        System.out.println("Test Grenouille :");
+
+        System.out.println(grenouille.autorise("rouge", 0, -2));
+        System.out.println(grenouille.autorise("rouge", 0, 2));
+        System.out.println(grenouille.autorise("bleu", 0, -2));
+        System.out.println(grenouille.autorise("bleu", 0, 2));
+
+
+        // Test de la carte Dragon
+
+        Carte dragon = new Carte(
+            "Dragon", "rouge",
+            new int[][] {{1,-2}, {1,2}, {-1,-1}, {-1,1}}
+        );
+
+        System.out.println("Test Dragon :");
+
+        System.out.println(dragon.autorise("rouge", 1, 2));
+        System.out.println(dragon.autorise("rouge", -1, -2));
+        System.out.println(dragon.autorise("bleu", 1, 2));
+        System.out.println(dragon.autorise("bleu", -1, -2));
     }
-
 }
