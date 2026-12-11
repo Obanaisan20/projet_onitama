@@ -32,7 +32,7 @@
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" attributes="0">
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="btnDémarrer" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnDemarrer" min="-2" max="-2" attributes="0"/>
                           <Component id="btnPasser" min="-2" max="-2" attributes="0"/>
                           <Component id="btnAnnuler" min="-2" max="-2" attributes="0"/>
                           <Component id="lblMessage" alignment="0" min="-2" pref="120" max="-2" attributes="0"/>
@@ -75,7 +75,7 @@
                           <Component id="zoneBleu" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace pref="120" max="32767" attributes="0"/>
-                      <Component id="btnDémarrer" min="-2" max="-2" attributes="0"/>
+                      <Component id="btnDemarrer" min="-2" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="34" max="-2" attributes="0"/>
                       <Component id="btnPasser" min="-2" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="39" max="-2" attributes="0"/>
@@ -223,12 +223,12 @@
         </DimensionLayout>
       </Layout>
     </Container>
-    <Component class="javax.swing.JButton" name="btnD&#xe9;marrer">
+    <Component class="javax.swing.JButton" name="btnDemarrer">
       <Properties>
         <Property name="text" type="java.lang.String" value="D&#xe9;marrer "/>
       </Properties>
       <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnD&#xe9;marrerActionPerformed"/>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnDemarrerActionPerformed"/>
       </Events>
     </Component>
     <Component class="javax.swing.JButton" name="btnPasser">
