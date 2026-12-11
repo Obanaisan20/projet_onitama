@@ -12,50 +12,90 @@ import java.util.*;
  *
  * @author maironeangelina
  */
-  
+public class FenetreJeu extends javax.swing.JFrame {
 
-    public class FenetreJeu extends javax.swing.JFrame {
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FenetreJeu.class.getName());
 
-        private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FenetreJeu.class.getName());
-
-        /**
-         * Creates new form ihm
-         */
-        public FenetreJeu() {
-            initComponents();
-    
-        private void construireBoutons() {
-            zonePlateau.setLayout(new GridLayout(5, 5));
-            for (int l = 4; l >= 0; l--) {
-                for (int c = 0; c < 5; c++) {
-                    CelluleGraphique b = new CelluleGraphique(l, c);
-                    cases[l][c] = b;
-                    zonePlateau.add(b);
-                    b.afficher(null, false, false, false);
-                    b.addActionListener(e -> cliquerCase(b.ligne, b.colonne));
-                }
-            }
-            zoneRouge.setLayout(new GridLayout(1, 2));
-            zoneBleue.setLayout(new GridLayout(1, 2));
-            for (int camp = 0; camp < 2; camp++) {
-                for (int i = 0; i < 2; i++) {
-                    final int numero = i;
-                    CarteGraphique b = new CarteGraphique();
-                    mains[camp][i] = b;
-                    (camp == 0 ? zoneRouge : zoneBleue).add(b);
-                    b.setEnabled(false);
-                    b.addActionListener(e -> choisirCarte(numero));
-                }
-            }
-            zoneAttente.setLayout(new GridLayout(1, 1));
-            zoneAttente.add(attente);
-            attente.setEnabled(false);
-            btnPasser.setEnabled(false);
-            btnAnnuler.setEnabled(false);
-        }
-
+    /**
+     * Creates new form ihm
+     */
+    public FenetreJeu() {
+        initComponents();
+        construireBoutons();
     }
 
+    private void construireBoutons() {
+        zonePlateau.setLayout(new GridLayout(5, 5));
+        for (int l = 4; l >= 0; l--) {
+            for (int c = 0; c < 5; c++) {
+                CelluleGraphique b = new CelluleGraphique(l, c);
+                cases[l][c] = b;
+                zonePlateau.add(b);
+                b.afficher(null, false, false, false);
+                b.addActionListener(e -> cliquerCase(b.ligne, b.colonne));
+            }
+        }
+        zoneRouge.setLayout(new GridLayout(1, 2));
+        zoneBleu.setLayout(new GridLayout(1, 2));
+        for (int camp = 0; camp < 2; camp++) {
+            for (int i = 0; i < 2; i++) {
+                final int numero = i;
+                CarteGraphique b = new CarteGraphique();
+                mains[camp][i] = b;
+                (camp == 0 ? zoneRouge : zoneBleu).add(b);
+                b.setEnabled(false);
+                b.addActionListener(e -> choisirCarte(numero));
+            }
+        }
+        zoneAttente.setLayout(new GridLayout(1, 1));
+        zoneAttente.add(attente);
+        attente.setEnabled(false);
+        btnPasser.setEnabled(false);
+        btnAnnuler.setEnabled(false);
+    }
+
+    private void choisirCarte(int i) {
+    }
+
+    private void cliquerCase(int l, int c) {
+    }
+
+    private void demarrer() {
+        String r = nomRouge.getText().trim();
+        String b = nomBleu.getText().trim();
+        if (r.isEmpty() || b.isEmpty()) {
+            lblMessage.setText("Saisissez deux noms.");
+            return;
+        }
+        ArrayList<Carte> jeu = CatalogueCartes.creer();
+        Carte[] tirage = {jeu.get(0), jeu.get(2), jeu.get(1),
+            jeu.get(4), jeu.get(10)};
+        partie = new Partie(r, b, tirage);
+        btnDemarrer.setEnabled(false);
+        nomRouge.setEditable(false);
+        nomBleu.setEditable(false);
+        lblMessage.setText("Choisissez une carte.");
+        actualiser();
+    }
+
+    private void actualiser() {
+        Joueur courant = partie.getCourant();
+        lblTour.setText("Au tour de " + courant.getNom());
+        for (int camp = 0; camp < 2; camp++) {
+            String couleur = camp == 0 ? "rouge" : "bleu";
+            Joueur j = partie.getJoueur(couleur);
+            for (int i = 0; i < 2; i++) {
+                mains[camp][i].afficher(j.getCarte(i), couleur, false, false);
+            }
+        }
+        attente.afficher(partie.getAttente(), courant.getCouleur(), false, false);
+        for (CelluleGraphique[] rangee : cases) {
+            for (CelluleGraphique b : rangee) {
+                b.afficher(partie.getPlateau().getPion(b.ligne, b.colonne),
+                        false, false, false);
+            }
+        }
+    }
     private Partie partie;
     private int index = -1, ligne = -1, colonne = -1;
     private final CelluleGraphique[][] cases = new CelluleGraphique[5][5];
@@ -79,7 +119,7 @@ import java.util.*;
         nomRouge = new java.awt.TextField();
         jLabel1 = new javax.swing.JLabel();
         zoneAttente = new javax.swing.JPanel();
-        btnDémarrer = new javax.swing.JButton();
+        btnDemarrer = new javax.swing.JButton();
         btnPasser = new javax.swing.JButton();
         btnAnnuler = new javax.swing.JButton();
         lblTour = new java.awt.Label();
@@ -154,8 +194,8 @@ import java.util.*;
             .addGap(0, 100, Short.MAX_VALUE)
         );
 
-        btnDémarrer.setText("Démarrer ");
-        btnDémarrer.addActionListener(this::btnDémarrerActionPerformed);
+        btnDemarrer.setText("Démarrer ");
+        btnDemarrer.addActionListener(this::btnDemarrerActionPerformed);
 
         btnPasser.setText("Passer");
         btnPasser.addActionListener(this::btnPasserActionPerformed);
@@ -176,7 +216,7 @@ import java.util.*;
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(btnDémarrer)
+                            .addComponent(btnDemarrer)
                             .addComponent(btnPasser)
                             .addComponent(btnAnnuler)
                             .addComponent(lblMessage, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -209,7 +249,7 @@ import java.util.*;
                             .addComponent(lblMessage, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(zoneBleu, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 120, Short.MAX_VALUE)
-                        .addComponent(btnDémarrer)
+                        .addComponent(btnDemarrer)
                         .addGap(34, 34, 34)
                         .addComponent(btnPasser)
                         .addGap(39, 39, 39)
@@ -233,9 +273,9 @@ import java.util.*;
         // TODO add your handling code here:
     }//GEN-LAST:event_nomRougeActionPerformed
 
-    private void btnDémarrerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDémarrerActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnDémarrerActionPerformed
+    private void btnDemarrerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDemarrerActionPerformed
+        demarrer();
+    }//GEN-LAST:event_btnDemarrerActionPerformed
 
     private void btnPasserActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPasserActionPerformed
         // TODO add your handling code here:
@@ -245,34 +285,34 @@ import java.util.*;
         // TODO add your handling code here:
     }//GEN-LAST:event_btnAnnulerActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+        /**
+         * @param args the command line arguments
          */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
+        public static void main(String args[]) {
+            /* Set the Nimbus look and feel */
+            //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+            /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+             */
+            try {
+                for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                    if ("Nimbus".equals(info.getName())) {
+                        javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                        break;
+                    }
                 }
+            } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+                logger.log(java.util.logging.Level.SEVERE, null, ex);
             }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
+            //</editor-fold>
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new FenetreJeu().setVisible(true));
-    }
+            /* Create and display the form */
+            java.awt.EventQueue.invokeLater(() -> new FenetreJeu().setVisible(true));
+        }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAnnuler;
-    private javax.swing.JButton btnDémarrer;
+    private javax.swing.JButton btnDemarrer;
     private javax.swing.JButton btnPasser;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
