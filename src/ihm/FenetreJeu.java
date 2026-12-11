@@ -4,20 +4,63 @@
  */
 package ihm;
 
+import onitama.modele.*;
+import java.awt.GridLayout;
+import java.util.*;
+
 /**
  *
  * @author maironeangelina
  */
-public class FenetreJeu extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FenetreJeu.class.getName());
+  
 
-    /**
-     * Creates new form ihm
-     */
-    public FenetreJeu() {
-        initComponents();
+    public class FenetreJeu extends javax.swing.JFrame {
+
+        private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FenetreJeu.class.getName());
+
+        /**
+         * Creates new form ihm
+         */
+        public FenetreJeu() {
+            initComponents();
+    
+        private void construireBoutons() {
+            zonePlateau.setLayout(new GridLayout(5, 5));
+            for (int l = 4; l >= 0; l--) {
+                for (int c = 0; c < 5; c++) {
+                    CelluleGraphique b = new CelluleGraphique(l, c);
+                    cases[l][c] = b;
+                    zonePlateau.add(b);
+                    b.afficher(null, false, false, false);
+                    b.addActionListener(e -> cliquerCase(b.ligne, b.colonne));
+                }
+            }
+            zoneRouge.setLayout(new GridLayout(1, 2));
+            zoneBleue.setLayout(new GridLayout(1, 2));
+            for (int camp = 0; camp < 2; camp++) {
+                for (int i = 0; i < 2; i++) {
+                    final int numero = i;
+                    CarteGraphique b = new CarteGraphique();
+                    mains[camp][i] = b;
+                    (camp == 0 ? zoneRouge : zoneBleue).add(b);
+                    b.setEnabled(false);
+                    b.addActionListener(e -> choisirCarte(numero));
+                }
+            }
+            zoneAttente.setLayout(new GridLayout(1, 1));
+            zoneAttente.add(attente);
+            attente.setEnabled(false);
+            btnPasser.setEnabled(false);
+            btnAnnuler.setEnabled(false);
+        }
+
     }
+
+    private Partie partie;
+    private int index = -1, ligne = -1, colonne = -1;
+    private final CelluleGraphique[][] cases = new CelluleGraphique[5][5];
+    private final CarteGraphique[][] mains = new CarteGraphique[2][2];
+    private final CarteGraphique attente = new CarteGraphique();
 
     /**
      * This method is called from within the constructor to initialize the form.
