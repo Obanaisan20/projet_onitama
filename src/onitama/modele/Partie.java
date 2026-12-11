@@ -130,5 +130,56 @@ public class Partie {
 
         return false;
     }
+        public boolean jouer(int i, int l, int c, int ld, int cd) {
+       
+        if (!plateau.estDansPlateau(ld, cd)) {
+            return false;
+        }
+
+        
+        boolean[][] masque = destinations(i, l, c);
+        if (!masque[ld][cd]) {
+            return false;
+        }
+
+        Pion pionDeplace = plateau.getPion(l, c);
+        Pion pionCapture = plateau.deplacer(l, c, ld, cd);
+
+        if (pionCapture != null && pionCapture.estMaitre()) {
+            this.gagnant = this.courant;
+            this.motifVictoire = "capture";
+        } else if (pionDeplace.estMaitre() && plateau.estTempleAdverse(courant.getCouleur(), ld, cd)) {
+            this.gagnant = this.courant;
+            this.motifVictoire = "temple";
+        } else {
+            
+            finirTour(i);
+        }
+
+        return true;
+    }
+
+    public boolean passer(int i) {
+        
+        if (estTerminee() || (i != 0 && i != 1) || aUnCoup()) {
+            return false;
+        }
+
+        finirTour(i);
+        return true;
+    }
+
+    private void finirTour(int i) {
+        // Échanger la carte i du joueur courant avec la carte d'attente
+        this.attente = this.courant.remplacerCarte(i, this.attente);
+
+        // Changer de joueur courant
+        if (this.courant == this.rouge) {
+            this.courant = this.bleu;
+        } else {
+            this.courant = this.rouge;
+        }
+    }
+
 }
 
