@@ -96,4 +96,13 @@ public class MainConsole {
         System.out.println("Carte en attente : "
                 + partie.getAttente().getNom());
     }
+    
+    
+    
+    
+    
+    
+    
+    
+    
 }
