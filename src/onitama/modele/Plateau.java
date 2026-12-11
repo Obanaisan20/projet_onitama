@@ -9,5 +9,9 @@ package onitama.modele;
  * @author adrie
  */
 public class Plateau {
+
+    public Pion getPion(int l, int c) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
     
 }
