@@ -45,11 +45,11 @@ public class Partie {
     }
 
     public Joueur getCourant() {
-        return courant;
+        return this.courant;
     }
 
     public Carte getAttente() {
-        return attente;
+        return this.attente;
     }
 
     public Joueur getGagnant() {
